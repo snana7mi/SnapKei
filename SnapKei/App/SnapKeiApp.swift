@@ -17,7 +17,7 @@ struct SnapKeiApp: App {
     @MainActor
     init() {
         let gatewayURLString = (Bundle.main.object(forInfoDictionaryKey: "GATEWAY_BASE_URL") as? String)
-            .flatMap { $0.isEmpty ? nil : $0 } ?? "https://api.nometer.app"
+            .flatMap { $0.isEmpty ? nil : $0 } ?? "https://api.revuteams.com"
         let revenueCatAPIKey = (Bundle.main.object(forInfoDictionaryKey: "REVENUECAT_API_KEY") as? String)
             .flatMap { $0.isEmpty ? nil : $0 }
         let config = LLMGatewayKitConfig(
@@ -74,7 +74,7 @@ struct SnapKeiApp: App {
         let proxyService = AIProxyService(
             proxyBaseURLProvider: {
                 let configured = AISettings.load().proxyBaseURL.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-                return configured.isEmpty ? "https://api.nometer.app" : configured
+                return configured.isEmpty ? "https://api.revuteams.com" : configured
             },
             authService: auth
         )
