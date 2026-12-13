@@ -83,7 +83,7 @@ struct AIProxyServiceTests {
         }
 
         let service = AIProxyService(
-            proxyBaseURLProvider: { "https://api.conch-talk.com" },
+            proxyBaseURLProvider: { "https://api.nometer.app" },
             authService: AuthService(
                 config: TestGatewayConfig.make(),
                 tokenStore: tokenStore,
@@ -131,7 +131,7 @@ struct AIProxyServiceTests {
         }
 
         let service = AIProxyService(
-            proxyBaseURLProvider: { "https://api.conch-talk.com" },
+            proxyBaseURLProvider: { "https://api.nometer.app" },
             authService: {
                 let auth = AuthService(
                     config: TestGatewayConfig.make(),
@@ -157,7 +157,7 @@ struct AIProxyServiceTests {
 private enum TestGatewayConfig {
     static func make() -> LLMGatewayKitConfig {
         LLMGatewayKitConfig(
-            baseURL: URL(string: "https://api.conch-talk.com")!,
+            baseURL: URL(string: "https://api.nometer.app")!,
             entitlementID: "pro",
             appDisplayName: "SnapKei",
             companionAppNames: ["ConchTalk"],
